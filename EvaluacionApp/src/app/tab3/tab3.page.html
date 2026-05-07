@@ -1,0 +1,32 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Contáctame</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <p>Si deseas comunicarte conmigo, por favor llena el siguiente formulario:</p>
+
+  <ion-list lines="full">
+
+    <ion-item>
+      <ion-input label="Nombre completo" labelPlacement="floating" placeholder="Ej: Juan Pérez" type="text" [(ngModel)]="datosFormulario.nombre"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Correo electrónico" labelPlacement="floating" placeholder="ejemplo@mail.com" type="email" [(ngModel)]="datosFormulario.email"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-textarea label="Tu Mensaje" labelPlacement="floating" placeholder="Escribe aquí tu mensaje..." rows="4" [(ngModel)]="datosFormulario.mensaje"></ion-textarea>
+    </ion-item>
+
+  </ion-list>
+
+  <ion-button expand="block" color="primary" class="ion-margin-top" (click)="enviarMensaje()" [disabled]="!datosFormulario.nombre">
+    <ion-icon name="send" slot="end"></ion-icon>
+    Enviar Mensaje
+  </ion-button>
+
+</ion-content>
